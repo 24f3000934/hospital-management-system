@@ -404,8 +404,6 @@ def app_cancel(app_id):
         db.session.rollback()
         print("Error cancelling appointment:", e)
         return render_template('error.html', error="Could not cancel appointment. Try again later.", redirect_url="/doctor_home")
-
-@app.route('/doctor/edit-hours',methods=['GET','POST'])
     
 
 @app.route('/login/admin',methods=['GET','POST'])
