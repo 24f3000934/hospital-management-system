@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f9ff;
+            font-family: Arial, sans-serif;
+        }
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+        }
+        .logo-text {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #0a2342;
+        }
+        .hero {
+            background: linear-gradient(to right, #e8f4ff, #f4f9ff);
+            padding: 60px 20px;
+        }
+        .feature-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            transition: transform 0.2s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: #cae6ff;
+        }
+        .feature-card-n {
+            background: #c9f8ff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            transition: transform 0.2s ease;
+        }
+        .feature-card-n:hover {
+            transform: translateY(-5px);
+            background: #cae6ff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../static/images/logo.png" width="40" height="40" class="me-2" alt="Logo">
+                <span class="logo-text">Hospital Management System</span>
+            </a>
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="logo-text">Doctor Dashboard</span>
+            </a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/doctor/edit/hours">Edit Appointment Hours</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="row">
+            <div class="feature-card col-12 text-center border border-warning rounded-3 p-3 mb-3">
+                <h1>Upcoming Appointments</h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Token no.</th>
+                            <th>Patient ID</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in appts %}
+                        <tr>
+                            <td>{{ app.app_id }}</td>
+                            <td>{{ app.token_no }}</td>
+                            <td>{{ app.patient_id }}</td>
+                            <td>{{ app.date }}</td>
+                            <td>{{ app.time }}</td>
+                            <td>
+                                <a href="/doctor/appointment/update/{{ app.app_id }}" class="btn btn-info btn-sm btn-action">Update</a>
+                                <a href="/doctor/appointment/done/{{ app.app_id }}" class="btn btn-info btn-sm btn-action">Mark as Done</a>
+                                <a href="/doctor/appointment/cancel/{{ app.app_id }}" class="btn btn-info btn-sm btn-action">Cancel</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8">No Upcoming Appointment</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="feature-card col-12 text-center border border-warning rounded-3 p-3 mb-3">
+                <h1>Assigned Patients</h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient_id,patient_name in patients.items() %}
+                        <tr>
+                            <td>{{ patient_id }}</td>
+                            <td>{{ patient_name }}</td>
+                            <td>
+                                <a href="/doctor/patient-history/{{ patient_id }}" class="btn btn-info btn-sm btn-action">View History</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8">No Upcoming Appointment</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
