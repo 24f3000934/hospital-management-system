@@ -1,0 +1,39 @@
+body {
+    background: #f4f9ff;
+    font-family: Arial, sans-serif;
+}
+.navbar {
+    background: #ffffff;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+}
+.logo-text {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #0a2342;
+}
+.hero {
+    background: linear-gradient(to right, #e8f4ff, #f4f9ff);
+    padding: 60px 20px;
+}
+.feature-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 20px;
+    transition: transform 0.2s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    background: #cae6ff;
+}
+.feature-card-n {
+    background: #c9f8ff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 20px;
+    transition: transform 0.2s ease;
+}
+.feature-card-n:hover {
+    transform: translateY(-5px);
+    background: #cae6ff;
+}
