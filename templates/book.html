@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f9ff;
+            font-family: Arial, sans-serif;
+        }
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+        }
+        .logo-text {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #0a2342;
+        }
+        .hero {
+            background: linear-gradient(to right, #e8f4ff, #f4f9ff);
+            padding: 60px 20px;
+        }
+        .feature-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            transition: transform 0.2s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: #cae6ff;
+        }
+        .feature-card-n {
+            background: #c9f8ff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            transition: transform 0.2s ease;
+        }
+        .feature-card-n:hover {
+            transform: translateY(-5px);
+            background: #cae6ff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../static/images/logo.png" width="40" height="40" class="me-2" alt="Logo">
+                <span class="logo-text">Hospital Management System</span>
+            </a>
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="logo-text">Patient Dashboard</span>
+            </a>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/user/history">History</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="row">
+            <div class="feature-card col-12 text-center border border-warning rounded-3 p-3 mb-3">
+                <h1>Doctor Booking</h1>
+                <h5>Doctor Name : {{ doctor.doctor_name }}</h5>
+                <h5>Doctor Fees : {{ doctor.consultation_fee }}</h5>
+                <h5>Doctor Description : {{ doctor.doctor_desc }}</h5>
+                <h5>Doctor Experience : {{ doctor.experience }}</h5>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+            {% endif %}
+
+            {% set any_available = false %}
+            <div class="card p-3 mb-3">
+            <h5 class="mb-3">Available Slots (select one)</h5>
+
+            <form method="POST" action="">
+                <div class="mb-3">
+                <label class="form-label">Day</label>
+                <select name="day" class="form-select" required>
+                    <option value="" selected disabled>Select day</option>
+                    {% for d in ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] %}
+                    {% if available_slots[d] %}
+                        {% set any_available = true %}
+                        <option value="{{ d }}">{{ d }}</option>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+                </div>
+
+                <div class="mb-3">
+                <label class="form-label">Slot (time)</label>
+                <select name="time" class="form-select" required>
+                    <option value="" selected disabled>Select slot</option>
+                    {% for day, slots in available_slots.items() %}
+                    {% if slots %}
+                        <optgroup label="{{ day }}">
+                        {% for s in slots %}
+                            <option value="{{ s.time }}">{{ s.time }} ({{ s.current }}/{{ s.allowed }})</option>
+                        {% endfor %}
+                        </optgroup>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+                <div class="form-text">Only slots with remaining capacity are shown.</div>
+                </div>
+
+                {% if not any_available %}
+                <div class="alert alert-info">No slots are currently available for this doctor.</div>
+                {% endif %}
+
+                <div class="d-flex justify-content-end gap-2">
+                <a href="/user_home" class="btn btn-outline-secondary">Cancel</a>
+                <button class="btn btn-primary" type="submit">Book</button>
+                </div>
+            </form>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
