@@ -511,9 +511,10 @@ def doctor_edit(doctor_id):
             doctor.doctor_desc = desc or doctor.doctor_desc
 
             db.session.commit()
-            return redirect(url_for('admin_doctors'))
+            return redirect('/admin/doctor')
         except Exception as e:
             db.session.rollback()
+            print(e)
             return render_template("error.html",error="Wrong inputs or try later",redirect_url="/admin_home")
 
     return render_template(

@@ -11,7 +11,7 @@
     <nav class="navbar navbar-expand-lg navbar-light mb-4">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="../static/images/logo.png" width="40" height="40" class="me-2" alt="Logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" width="40" height="40" class="me-2" alt="Logo">
                 <span class="logo-text">Hospital Management System</span>
             </a>
             <a class="navbar-brand d-flex align-items-center" href="#">
@@ -23,10 +23,10 @@
         <div class="container">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item"><a class="nav-link" href="/admin_home">Home</a></li>
-                <li class="nav-item"><a class="nav-link active" href="/admin/doctors">Doctors</a></li>
-                <li class="nav-item"><a class="nav-link" href="/login/admin">Appointments</a></li>
-                <li class="nav-item"><a class="nav-link" href="/login/admin">Patients</a></li>
-                <li class="nav-item"><a class="nav-link" href="/login/admin">Logout</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/admin/doctor">Doctors</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/appointments">Appointments</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/patients">Patients</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
             </ul>
         </div>
     </nav>
