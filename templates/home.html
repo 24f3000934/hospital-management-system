@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f9ff;
+      font-family: Arial, sans-serif;
+    }
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+    }
+    .logo-text {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #0a2342;
+    }
+    .hero {
+      background: linear-gradient(to right, #e8f4ff, #f4f9ff);
+      padding: 60px 20px;
+    }
+    .hero-text h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0a2342;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      margin-top: 15px;
+      color: #333;
+    }
+    .hero img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      padding: 20px;
+      transition: transform 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    .feature-card i {
+      font-size: 2rem;
+      color: #0d6efd;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between py-3 mb-4 border-bottom">
+      
+      <!-- Logo + Title -->
+      <div class="d-flex align-items-center col-lg-3 mb-2 mb-lg-0">
+        <img src="../static/images/logo.png" width="40" height="40" class="me-2">
+        <span class="fs-5 fw-bold text-primary" style="font-size: 20;">Hospital Management System</span>
+      </div>
+
+      <!-- Search Bar -->
+      <form class="col-12 col-lg-6 mb-3 mb-lg-0">
+        <div class="row g-2">
+          <div class="col">
+            <input type="search" class="form-control" placeholder="Enter specialization to search..." aria-label="Search">
+          </div>
+          <div class="col-auto">
+            <a href="/search-spec" class="btn btn-secondary">Search</a>
+          </div>
+        </div>
+      </form>
+
+      <!-- Login Button (Optional) -->
+      <div class="col-lg-2 text-end">
+        <a href="/login" class="btn btn-primary">Login</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-light bg-light justify-content-center py-2">
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link fw-bold text-dark" href="#">Home</a></li>
+      <li class="nav-item"><a class="nav-link fw-bold text-dark" href="#">Doctors</a></li>
+      <li class="nav-item"><a class="nav-link fw-bold text-dark" href="#">Book Appointment</a></li>
+      <li class="nav-item"><a class="nav-link fw-bold text-dark" href="#">Specialization</a></li>
+      <li class="nav-item"><a class="nav-link fw-bold text-dark" href="#">Sitemap</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Text -->
+        <div class="col-md-6 hero-text">
+          <h1>Book your appointments on the website</h1>
+          <p>Save your precious time instead of wasting time waiting in long queues. Book today and live a healthy life.</p>
+          <a href="#" class="btn btn-lg btn-primary mt-3">Book Now</a>
+        </div>
+        <!-- Right Image -->
+        <div class="col-md-6 text-center">
+          <img src="https://img.freepik.com/free-vector/doctor-hospital-building-concept-illustration_114360-8612.jpg" alt="Hospital Illustration">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <i class="bi bi-person-badge"></i>
+            <h5 class="fw-bold">Find Doctors</h5>
+            <p>Search and find a doctor easily.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <i class="bi bi-calendar-check"></i>
+            <h5 class="fw-bold">Book Appointment</h5>
+            <p>Schedule your appointment in minutes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <i class="bi bi-lock"></i>
+            <h5 class="fw-bold">Your Health Records</h5>
+            <p>Access & manage your health records securely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+</body>
+</html>
