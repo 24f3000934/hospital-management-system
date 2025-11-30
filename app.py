@@ -258,6 +258,7 @@ def doctor_login():
     return render_template("doctor-login.html")
 
 
+
 @app.route('/doctor_home',methods=['GET','POST'])
 def doctor_home():
     doctor_email=session.get('doctor_email')
