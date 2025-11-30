@@ -1,0 +1,1 @@
+from .models import db, Admin, Specialization, Department, Doctor, Patient, Appointments, DoctorWeeklySchedule, DoctorSpecialLeave, Treatment
