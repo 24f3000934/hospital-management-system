@@ -11,7 +11,7 @@
     <nav class="navbar navbar-expand-lg navbar-light mb-4">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="../static/images/logo.png" width="40" height="40" class="me-2" alt="Logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" width="40" height="40" class="me-2" alt="Logo">
                 <span class="logo-text">Hospital Management System</span>
             </a>
             <a class="navbar-brand d-flex align-items-center" href="#">
@@ -22,9 +22,8 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
         <div class="container">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="/user_home">Home</a></li>
-                <li class="nav-item"><a class="nav-link active" href="/user/history">History</a></li>
-                <li class="nav-item"><a class="nav-link" href="/user/edit">Edit Profile</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/doctor/edit/hours">Edit Appointment Hours</a></li>
                 <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
             </ul>
         </div>
