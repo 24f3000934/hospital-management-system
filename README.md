@@ -1,1 +1,1 @@
-Hospital Management System
+This is a hospital management system where patients can book appointments and can get ther checkup done. Doctors can update their available slots and also update patient checkup details. Admin can add and delete doctors and have accesss to all hospital details.
