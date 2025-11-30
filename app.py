@@ -95,7 +95,6 @@ def book(dept_id,doctor_id):
 
     error = None
     success = None
-
     if request.method == 'POST':
         selected_day = request.form.get('day')
         selected_time = request.form.get('time')
